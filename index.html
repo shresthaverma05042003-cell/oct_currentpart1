@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Part 1 October — Current Affairs Quiz</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162032;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --bad: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: 0.2px;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+    .stats {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      font-weight: 600;
+    }
+    .pill {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover {
+      border-color: var(--accent);
+      background: #24334d;
+    }
+    button.active {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .q-text {
+      font-size: 1.04rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .opts {
+      display: grid;
+      gap: 9px;
+    }
+    .opt {
+      text-align: left;
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+    .opt:disabled {
+      cursor: default;
+      opacity: 0.95;
+    }
+    .opt.correct {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: var(--ok);
+      color: #dcfce7;
+      font-weight: 600;
+    }
+    .opt.wrong {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: var(--bad);
+      color: #fee2e2;
+    }
+    .note {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #0b1324;
+      border-left: 4px solid var(--accent);
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      display: none;
+    }
+    .note.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Part 1 October</h1>
+        <div class="sub">October 2026 Current Affairs Quiz (Pages 1–4) • Instant feedback + happy ting</div>
+      </div>
+      <div class="stats">
+        <span class="pill" id="scorePill">Score: 0 / 0</span>
+        <button id="soundToggle" type="button" class="active">Ting: ON</button>
+      </div>
+    </header>
+
+    <div class="controls">
+      <button type="button" data-filter="all" class="active">All (112)</button>
+      <button type="button" data-filter="Moderate">Moderate</button>
+      <button type="button" data-filter="Difficult">Difficult</button>
+      <button type="button" id="resetBtn">Reset Quiz</button>
+    </div>
+
+    <main id="quiz"></main>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      { n: 1, diff: "Moderate", q: "Swiss President Guy Parmelin's state visit to India marked the first anniversary of which agreement, in force since 1 October 2025?", opts: ["India–UK CETA", "India–EFTA TEPA", "India–Switzerland DTAA", "India–EU FTA"], ans: 1, note: "5 agreements were signed during the visit. EFTA is the European Free Trade Association; TEPA is the Trade and Economic Partnership Agreement." },
+      { n: 2, diff: "Moderate", q: "Under the India–New Zealand FTA, New Zealand removes duty on what share of Indian exports?", opts: ["90%", "70%", "50%", "100%"], ans: 3, note: "India gives concessions on 70% of tariff lines. FTA = Free Trade Agreement." },
+      { n: 3, diff: "Moderate", q: "Under the India–New Zealand FTA, temporary employment visas are for up to how many Indian professionals, and for what stay?", opts: ["10,000 professionals, stay up to 2 years", "5,000 professionals, stay up to 5 years", "5,000 professionals, stay up to 3 years", "3,000 professionals, stay up to 5 years"], ans: 2, note: "New Zealand will also facilitate $20 bn of FDI in India over 15 years." },
+      { n: 4, diff: "Moderate", q: "India–Uzbekistan ties were upgraded in October 2026. Which of the following is correct?", opts: ["They were upgraded to a Comprehensive Strategic Partnership.", "The trade target is $5 bn by 2030, from $1 bn.", "A long-term uranium supply framework was agreed.", "All of the above"], ans: 3, note: "The 10th JWG (Joint Working Group) on Counter-Terrorism was held in New Delhi." },
+      { n: 5, diff: "Moderate", q: "Houses were handed over in Galle, Sri Lanka, under which project (2017 MoU)?", opts: ["Model Village Housing Project", "Hill Country Housing Programme", "Northern Province Shelter Scheme", "Indian Housing Project Phase III"], ans: 0, note: "A new MoU also provides e-motorbikes for fisheries officers." },
+      { n: 6, diff: "Moderate", q: "The Ateshgah Fire Temple, visited by S. Jaishankar, is at Surakhani near which city?", opts: ["Tbilisi, Georgia", "Tashkent, Uzbekistan", "Yerevan, Armenia", "Baku, Azerbaijan"], ans: 3, note: "It was built in the 17th–18th century and was used by Hindu and Sikh merchants." },
+      { n: 7, diff: "Moderate", q: "The proposed India–Saudi Arabia electrical interconnection is a:", opts: ["5 GW overhead AC link of about 3,000 km", "10 GW undersea AC link of about 4,000 km", "3 GW undersea HVDC link of about 2,100 km", "1 GW HVDC link of about 800 km"], ans: 2, note: "HVDC means High Voltage Direct Current." },
+      { n: 8, diff: "Moderate", q: "Poland's PM Donald Tusk visited India. The target is to double bilateral trade, currently at about how much, by 2030?", opts: ["$6.3 bn", "$1 bn", "$3.6 bn", "$12.6 bn"], ans: 0, note: "The Strategic Partnership dates from PM Modi's 2024 visit to Poland." },
+      { n: 9, diff: "Moderate", q: "The 25th SCO Heads of Government Meeting was held at Dushanbe, with India represented by:", opts: ["Nirmala Sitharaman", "Rajnath Singh", "S. Jaishankar", "Piyush Goyal"], ans: 1, note: "India will host the 1st SCO Civilisational Dialogue Forum in New Delhi." },
+      { n: 10, diff: "Difficult", q: "Which of the following is NOT a member of the SCO (10 members)?", opts: ["Belarus", "Iran", "Uzbekistan", "Afghanistan"], ans: 3, note: "Members: China, Russia, Kazakhstan, Kyrgyzstan, Tajikistan, Uzbekistan, India, Pakistan, Iran and Belarus. Afghanistan and Mongolia are observers." },
+      { n: 11, diff: "Moderate", q: "The SCO was established in which year and city?", opts: ["2001, Shanghai", "1996, Shanghai", "2001, Beijing", "2004, Tashkent"], ans: 0, note: "Its Secretariat is in Beijing and RATS (Regional Anti-Terrorist Structure) is in Tashkent." },
+      { n: 12, diff: "Moderate", q: "The SCO Council of National Coordinators met in which city, with Pakistan as chair?", opts: ["Lahore", "Dushanbe", "Islamabad", "Karachi"], ans: 2, note: "First Indian delegation visit to Pakistan since Operation Sindoor." },
+      { n: 13, diff: "Moderate", q: "At the 7th CICA Summit in Baku, which country became the 29th member?", opts: ["Myanmar", "Laos", "Cambodia", "Nepal"], ans: 1, note: "India was represented by MoS Kirti Vardhan Singh. The Baku Declaration was adopted." },
+      { n: 14, diff: "Difficult", q: "CICA was proposed by Kazakhstan's Nursultan Nazarbayev at the UNGA in:", opts: ["1985", "2001", "1992", "1999"], ans: 2, note: "Its Secretariat is in Astana; it has 29 members and 9 observers." },
+      { n: 15, diff: "Moderate", q: "The 12th BRICS Parliamentary Forum was inaugurated by Om Birla at:", opts: ["Samvidhan Sadan, New Delhi", "Yashobhoomi, Dwarka", "Vigyan Bhawan, New Delhi", "Bharat Mandapam, New Delhi"], ans: 0, note: "Delegations from 21 nations attended. India is BRICS Chair for 2026." },
+      { n: 16, diff: "Difficult", q: "The term \"BRIC\" was coined by Jim O'Neill in which year?", opts: ["2009", "1999", "2006", "2001"], ans: 3, note: "1st summit at Yekaterinburg in 2009; South Africa joined in 2010." },
+      { n: 17, diff: "Moderate", q: "Which statement about BRICS expansion is correct?", opts: ["Egypt, Ethiopia, Iran and the UAE joined in 2024.", "Saudi Arabia formally joined in 2024.", "Indonesia joined in 2023.", "More than one of the above"], ans: 0, note: "Saudi Arabia was invited but has not formally joined. Indonesia joined in 2025." },
+      { n: 18, diff: "Moderate", q: "The 1st BIMSTEC Home Ministers' Meeting was held in:", opts: ["Bangkok", "New Delhi", "Dhaka", "Kathmandu"], ans: 1, note: "BIMSTEC was established in 1997 (Bangkok Declaration); 7 members, Secretariat in Dhaka." },
+      { n: 19, diff: "Moderate", q: "Which of the following is NOT a BIMSTEC member?", opts: ["Myanmar", "Bhutan", "Thailand", "Maldives"], ans: 3, note: "Members: Bangladesh, Bhutan, India, Myanmar, Nepal, Sri Lanka, Thailand." },
+      { n: 20, diff: "Moderate", q: "The 1st BIMSTEC Maritime Security Exercise was hosted by India at:", opts: ["Kochi", "Visakhapatnam", "Sri Vijaya Puram (A&N Islands)", "Mumbai"], ans: 2, note: "It involved navies and coast guards of all 7 members." },
+      { n: 21, diff: "Moderate", q: "The 153rd IPU Assembly was held in Arusha in which country?", opts: ["Tanzania", "Uganda", "Kenya", "Rwanda"], ans: 0, note: "Indian delegation led by RS Deputy Chairman Harivansh; Arusha Communique adopted." },
+      { n: 22, diff: "Difficult", q: "Which pair is correct about the Inter-Parliamentary Union?", opts: ["Founded 1945 in London, HQ Brussels", "Founded 1889 in Paris, HQ Geneva", "Founded 1919 in Geneva, HQ Paris", "Founded 1889 in Geneva, HQ New York"], ans: 1, note: "183 Member Parliaments and 15 Associate Members." },
+      { n: 23, diff: "Moderate", q: "The Badr Defence Pact was signed in:", opts: ["Riyadh", "Doha", "Ankara", "Islamabad"], ans: 1, note: "Among Qatar, Turkiye, Pakistan and Indonesia. 'Badr' means 'full moon' in Arabic." },
+      { n: 24, diff: "Moderate", q: "The 'Alliance for the Future', launched at the EU–Canada Summit in Montreal, focuses on:", opts: ["Fisheries and Arctic shipping", "Digital taxation and migration", "Critical minerals, supply chains and defence", "Space and nuclear energy"], ans: 2, note: "It is an EU–Canada initiative." },
+      { n: 25, diff: "Moderate", q: "Ukraine joined NSPA's Security Cooperation Support Partnership (SCSP). It is the:", opts: ["Only country in Eastern Europe", "2nd non-NATO country", "1st EU member to do so", "1st and only non-NATO country with a separate SCSP"], ans: 3, note: "NSPA = NATO Support and Procurement Agency." },
+      { n: 26, diff: "Moderate", q: "Nepal became the first country to get money from the UN FRLD. How much?", opts: ["$21.6 million", "$5 million", "$216 million", "$100 million"], ans: 0, note: "For flood recovery. FRLD agreed at COP27, operationalised at COP28." },
+      { n: 27, diff: "Moderate", q: "The World Bank's first-ever Digital Strategy was launched in:", opts: ["Tokyo, Japan", "Singapore", "Seoul, South Korea", "Bangkok, Thailand"], ans: 2, note: "Pillars: affordable connectivity, practical AI and jobs." },
+      { n: 28, diff: "Moderate", q: "The Sakharov Prize 2026 was awarded to the ICC and its officials. The ICC was established in:", opts: ["2002, with the Rome Statute adopted in 2010", "1998, with the Rome Statute adopted in 2002", "1945, with the Rome Statute adopted in 1998", "2002, with the Rome Statute adopted in 1998"], ans: 3, note: "Based at The Hague; India is not a member." },
+      { n: 29, diff: "Moderate", q: "IMF World Economic Outlook: what global growth did it project for 2026 and 2027?", opts: ["4.0% and 4.2%", "3.1% and 3.4%", "3.4% and 3.1%", "2.8% and 3.0%"], ans: 1, note: "India projected at 7.0% for both years (fiscal-year basis)." },
+      { n: 30, diff: "Moderate", q: "Pakistan will chair the Boards of Governors of the IMF and World Bank Group in 2027, for the first time since:", opts: ["1953", "1947", "1990", "1971"], ans: 0, note: "First time in over seven decades." },
+      { n: 31, diff: "Moderate", q: "World Health Summit 2026 was held in which city, with the theme \"From Crisis to Resilience: Innovating for Health\"?", opts: ["Berlin", "Lisbon", "Geneva", "Paris"], ans: 0, note: "Held in Germany." },
+      { n: 32, diff: "Moderate", q: "IWC-70 (International Whaling Commission) was held in:", opts: ["Cape Town, South Africa", "Tokyo, Japan", "Hobart, Australia", "Reykjavik, Iceland"], ans: 2, note: "IWC set up in 1946 under ICRW; India has been a member since 1981." },
+      { n: 33, diff: "Moderate", q: "The 'Bangkok Blueprint' by the IMF and World Bank with the Bank of Thailand is a framework to fight:", opts: ["Crypto money laundering", "Climate finance gaps", "Sovereign debt crises", "Cyber-enabled financial fraud"], ans: 3, note: "Asia accounted for 67% of global fraud losses (2024)." },
+      { n: 34, diff: "Moderate", q: "WHIP, launched by the US Justice Department, is a programme that:", opts: ["Audits federal contractors", "Rewards people reporting fraud against the government", "Funds whistleblower legal aid abroad", "Tracks cross-border cyber threats"], ans: 1, note: "WHIP = Fraud Whistleblower Incentive Program." },
+      { n: 35, diff: "Moderate", q: "Greece will ban social media for under-15s from 2027. Which country was the first to ban it for under-16s?", opts: ["New Zealand (2025)", "Denmark (2026)", "France (2024)", "Australia (2025)"], ans: 3, note: "First-mover was Australia." },
+      { n: 36, diff: "Moderate", q: "The 'Be Ready' campaign is a preparedness initiative by which country?", opts: ["Germany", "United Kingdom", "Canada", "United States"], ans: 1, note: "First phase of a 3-year national preparedness initiative." },
+      { n: 37, diff: "Moderate", q: "Operation Inherent Resolve ended with the US completing troop withdrawal from:", opts: ["Afghanistan", "Kuwait", "Iraq", "Syria"], ans: 2, note: "12-year mission, since 2014, against the Islamic State." },
+      { n: 38, diff: "Moderate", q: "The US eased sanctions on which Russian product after a Trump–Putin call?", opts: ["Diesel", "Fertiliser", "Natural gas", "Aluminium"], ans: 0, note: "Russia is to supply diesel to the US market." },
+      { n: 39, diff: "Moderate", q: "The US 'Super Intelligence Force (SIF)' formed by Donald Trump is led by AI czar:", opts: ["Marc Andreessen", "Jay Clayton", "Sriram Krishnan", "David Sacks"], ans: 1, note: "Coordinates federal AI policy." },
+      { n: 40, diff: "Moderate", q: "Brazil Election 2026: Lula da Silva was re-elected, defeating whom in the runoff?", opts: ["Flavio Bolsonaro", "Jair Bolsonaro", "Ciro Gomes", "Tarcisio de Freitas"], ans: 0, note: "Lula had trailed in the first round." },
+      { n: 41, diff: "Moderate", q: "Kaliningrad, a flashpoint in Russia–NATO tensions, borders which two countries?", opts: ["Finland and Estonia", "Poland and Belarus", "Latvia and Estonia", "Lithuania and Poland"], ans: 3, note: "Russia's westernmost exclave, on the Baltic Sea." },
+      { n: 42, diff: "Moderate", q: "South Korea conducted the first test of its indigenous:", opts: ["Nuclear submarine", "Aircraft carrier", "Hypersonic missile (Mach 5+)", "Stealth fighter"], ans: 2, note: "Manoeuvrable in flight." },
+      { n: 43, diff: "Difficult", q: "The Shamonda virus, with France reporting the first human case, is spread by:", opts: ["Ticks", "Sandflies", "Mosquitoes", "Biting midges"], ans: 3, note: "Livestock virus of the Orthobunyavirus genus, Simbu serogroup." },
+      { n: 44, diff: "Moderate", q: "'Zam-2.0' is an AI-guided underwater torpedo of:", opts: ["Russia", "China", "North Korea", "Iran"], ans: 2, note: "Reported in October 2026." },
+      { n: 45, diff: "Moderate", q: "The Port of Constanta, linking the Black Sea and the Danube, is in:", opts: ["Turkiye", "Romania", "Bulgaria", "Ukraine"], ans: 1, note: "Lies on the western Black Sea." },
+      { n: 46, diff: "Moderate", q: "The Rogun Dam, to be the world's tallest at 335 m by 2035, is in which country, on which river?", opts: ["Tajikistan, Vakhsh River", "Kyrgyzstan, Naryn River", "Kazakhstan, Ili River", "Uzbekistan, Syr Darya"], ans: 0, note: "The Vakhsh is in the Amu Darya basin." },
+      { n: 47, diff: "Moderate", q: "The first life-size Mahatma Gandhi statue in North Dakota is at Peace Park in:", opts: ["Bismarck", "Grand Forks", "Minot", "Fargo"], ans: 0, note: "Installed in October 2026." },
+      { n: 48, diff: "Moderate", q: "The US Postal Service's new Diwali Forever stamp has a rangoli design by:", opts: ["Meera Patel (Dallas)", "Anita Desai (Chicago)", "Sangita Bhutada (Houston)", "Priya Shah (New York)"], ans: 2, note: "First USPS Diwali stamp was in 2016." },
+      { n: 49, diff: "Moderate", q: "The 61st CIML Meeting was held in New Delhi, the first time in India. It is organised with which international body?", opts: ["WTO (est. 1995, HQ Geneva)", "OIML (est. 1955, HQ Paris)", "ISO (est. 1947, HQ Geneva)", "BIPM (est. 1875, HQ Sevres)"], ans: 1, note: "Indian organiser: Department of Consumer Affairs." },
+      { n: 50, diff: "Moderate", q: "PM Narendra Modi completed 25 years as head of government. He was sworn in as Gujarat CM on:", opts: ["26 May 2014", "3 August 2001", "7 October 2002", "7 October 2001"], ans: 3, note: "Union Cabinet passed a resolution to mark it." },
+      { n: 51, diff: "Moderate", q: "The 14th International Tourism Mart was held at:", opts: ["Kohima (Nagaland)", "Tawang (Arunachal Pradesh)", "Gangtok (Sikkim)", "Aizawl (Mizoram)"], ans: 1, note: "Held in Arunachal Pradesh." },
+      { n: 52, diff: "Moderate", q: "The 7th Agrivoltaics World Conference, themed \"Powering the Global South\", was inaugurated by:", opts: ["Bhupender Yadav and C.R. Patil", "Nitin Gadkari and Piyush Goyal", "Mansukh Mandaviya and Ashwini Vaishnaw", "Pralhad Joshi and Shivraj Singh Chouhan"], ans: 3, note: "Venue: Bharat Mandapam, New Delhi." },
+      { n: 53, diff: "Difficult", q: "Cyclone Arnab's winds fell in which IMD category and range?", opts: ["Severe Cyclonic Storm, 89–117 km/h", "Cyclonic Storm, 62–88 km/h", "Very Severe Cyclonic Storm, 118–166 km/h", "Super Cyclonic Storm, above 221 km/h"], ans: 2, note: "Named by Bangladesh; next name is Murasu (India). First named cyclone of 2026." },
+      { n: 54, diff: "Moderate", q: "'DRISHTI', a GIS property survey project, concerns the:", opts: ["Unauthorised colonies of Delhi", "Wakf properties of India", "Slums of Mumbai", "Rural properties of Bihar"], ans: 0, note: "DRISHTI = Delhi Revenue and Imaging Survey, Spatial Technology Initiative." },
+      { n: 55, diff: "Moderate", q: "Gujarat signed an MoU with which country/region on renewable energy, trade, education, skills, sports and culture?", opts: ["Ireland", "Wales", "Norway", "Scotland"], ans: 3, note: "Gujarat–Scotland MoU." },
+      { n: 56, diff: "Moderate", q: "Delhi Police denotified Jantar Mantar as a protest site. Which is NOT an alternative site?", opts: ["India Gate lawns", "Burari Ground", "Ramlila Ground", "CBD Ground, Shahdara"], ans: 0, note: "Jantar Mantar built in 1724 by Sawai Jai Singh II." },
+      { n: 57, diff: "Moderate", q: "Co-Keralam, approved in October 2026, is India's first:", opts: ["Cooperative port", "Cooperative railway", "Cooperative-sector airline", "Cooperative bank"], ans: 2, note: "From the Kerala Civil Aviation Development Cooperative Society." },
+      { n: 58, diff: "Moderate", q: "The Kerala Police's 'Speak Up' Task Force is against:", opts: ["Drug abuse", "Domestic violence", "Ragging", "Cyber fraud"], ans: 1, note: "Set up by Kerala Police." },
+      { n: 59, diff: "Moderate", q: "Ladakh notified Sankoo as its 8th district. The Hill Councils were extended to all districts through an amendment to which Act?", opts: ["LAHDC Act 1995", "Panchayati Raj Act 1992", "J&K Reorganisation Act 2019", "Ladakh Land Act 2020"], ans: 0, note: "LAHDC = Ladakh Autonomous Hill Development Council." },
+      { n: 60, diff: "Moderate", q: "The Ladakh High Court bench inaugurated in Leh is India's highest-altitude HC bench at about:", opts: ["2,500 m", "3,000 m", "4,500 m", "3,500 m"], ans: 3, note: "Bench at Leh." },
+      { n: 61, diff: "Moderate", q: "India's first 100% organic Union Territory is:", opts: ["Puducherry", "Andaman and Nicobar Islands", "Ladakh", "Lakshadweep"], ans: 2, note: "Sikkim became the first fully organic state in 2016." },
+      { n: 62, diff: "Moderate", q: "Lakshadweep was declared 100% literate under ULLAS–Nav Bharat Saaksharta Karyakram. Which is correct?", opts: ["Ladakh was the first fully literate UT (2024).", "Mizoram was the first fully literate state (2025).", "ULLAS means Understanding of Lifelong Learning for All in Society.", "All of the above"], ans: 3, note: "All cited facts are accurate per the notes." },
+      { n: 63, diff: "Moderate", q: "The first 'Annapurti Grain ATM' in the state was inaugurated at Nashik. It belongs to:", opts: ["Madhya Pradesh", "Maharashtra", "Karnataka", "Gujarat"], ans: 1, note: "Dispenses grain in an ATM style." },
+      { n: 64, diff: "Moderate", q: "'Mission Murghas', for fodder shortage during drought, belongs to:", opts: ["Rajasthan", "Karnataka", "Bihar", "Maharashtra"], ans: 3, note: "Addresses severe fodder shortage." },
+      { n: 65, diff: "Moderate", q: "The Mysuru Dasara Drone Show set a Guinness World Record for the largest drone light-show formation of a:", opts: ["Palace", "Flying elephant", "Dancing peacock", "Tiger"], ans: 2, note: "Held during Dasara celebrations." },
+      { n: 66, diff: "Moderate", q: "Nagaland's SAY-SOBLOK, with BRAC International, targets:", opts: ["Extremely vulnerable households", "Women's self-help groups only", "Tribal artisans", "School dropouts"], ans: 0, note: "SAY = Samaveshi Aajeevika Yojana, under DAY-NRLM." },
+      { n: 67, diff: "Moderate", q: "The UP Cabinet renamed Noida International Airport (Jewar, Gautam Buddh Nagar) as:", opts: ["Atal Bihari Vajpayee International Airport", "Narendra Modi International Airport", "Yogi Adityanath International Airport", "Kalyan Singh International Airport"], ans: 1, note: "Renamed by the UP Cabinet." },
+      { n: 68, diff: "Moderate", q: "The National SARAS Aajeevika Mela 2026, inaugurated by President Murmu, was held at:", opts: ["Lucknow", "Patna", "Vijayawada", "Delhi"], ans: 2, note: "First outside Delhi-NCR, under DAY-NRLM." },
+      { n: 69, diff: "Moderate", q: "Odisha launched India's first dedicated incentive portal for:", opts: ["Medical tourism", "MICE tourism", "Pilgrimage tourism", "Eco-tourism"], ans: 1, note: "MICE = Meetings, Incentives, Conferences and Exhibitions." },
+      { n: 70, diff: "Difficult", q: "West Bengal plans a bill to rename the state 'Paschim Banga'. Which statement is correct?", opts: ["Parliament changes a state's name by simple majority on the President's recommendation under Article 3.", "A constitutional amendment under Article 368 is mandatory.", "The State's views are binding on Parliament.", "More than one of the above"], ans: 0, note: "The State's views are not binding." },
+      { n: 71, diff: "Moderate", q: "Raksha Expo 2026 at Bharat Future City, Hyderabad, is India's first:", opts: ["State-organised defence and aerospace expo", "Naval exhibition", "Drone-only exhibition", "Private defence expo"], ans: 0, note: "Held in Telangana." },
+      { n: 72, diff: "Moderate", q: "The first Himalayan Yak Festival was held at which valley?", opts: ["Tawang Valley, Arunachal Pradesh", "Spiti Valley, Himachal Pradesh", "Lachung Valley, Sikkim", "Gnathang Valley, Sikkim"], ans: 3, note: "Sikkim's first." },
+      { n: 73, diff: "Moderate", q: "Bathukamma is a floral festival of which state, lasting how many days?", opts: ["Telangana, 9 days", "Karnataka, 9 days", "Andhra Pradesh, 7 days", "Telangana, 10 days"], ans: 0, note: "9-day floral festival." },
+      { n: 74, diff: "Moderate", q: "Sagarmanthan 2026 is a:", opts: ["Fisheries expo in Kochi", "Deep-sea mining conference in Goa", "Global maritime summit in New Delhi", "Naval exercise in the Bay of Bengal"], ans: 2, note: "Held in New Delhi." },
+      { n: 75, diff: "Moderate", q: "India Chem 2026 (14th edition) had which partner country?", opts: ["Saudi Arabia", "Japan", "Germany", "South Korea"], ans: 1, note: "Held at Bombay Exhibition Centre, Mumbai." },
+      { n: 76, diff: "Moderate", q: "Which three judges were sworn in to the Supreme Court by CJI Surya Kant?", opts: ["Sudhanshu Dhulia, Sunita Agarwal and Pankaj Mithal", "Devendra Kumar Upadhyaya, Rajesh Bindal and Sunita Agarwal", "Aparesh Kumar Singh, Sanjay Karol and Vikram Nath", "Sunita Agarwal, Devendra Kumar Upadhyaya and Aparesh Kumar Singh"], ans: 3, note: "SC working strength 37 against sanctioned 38 including CJI." },
+      { n: 77, diff: "Moderate", q: "Match the Articles: 1. Art. 124 2. Art. 217 3. Art. 126 4. Art. 127", opts: ["1-SC judges, 2-HC judges, 3-Ad hoc SC judges, 4-Acting CJI", "1-SC judges, 2-Acting CJI, 3-HC judges, 4-Ad hoc SC judges", "1-SC judges, 2-HC judges, 3-Acting CJI, 4-Ad hoc SC judges", "1-HC judges, 2-SC judges, 3-Ad hoc SC judges, 4-Acting CJI"], ans: 2, note: "Article 128 deals with retired judges at SC sittings." },
+      { n: 78, diff: "Moderate", q: "The SC's right to internet ruling was under which Articles?", opts: ["Article 32 read with 14", "Article 14 read with 21", "Article 21 read with 19(1)(a)", "Article 19(1)(g) read with 21"], ans: 2, note: "Online CSEAM case by Just Rights for Children Alliance." },
+      { n: 79, diff: "Moderate", q: "Gujarat's UCC became the 2nd to get Presidential assent after:", opts: ["Uttarakhand", "Goa", "Assam", "Madhya Pradesh"], ans: 0, note: "UCC falls under Article 44 (DPSP)." },
+      { n: 80, diff: "Moderate", q: "Match the new Governors: 1. Tamil Nadu 2. Kerala 3. Odisha 4. Karnataka", opts: ["1-R.V. Arlekar, 2-Om Prakash Mathur, 3-Dr. Sudha Yadav, 4-Braj Mohan Ram", "1-Om Prakash Mathur, 2-R.V. Arlekar, 3-Braj Mohan Ram, 4-Dr. Sudha Yadav", "1-R.V. Arlekar, 2-Braj Mohan Ram, 3-Om Prakash Mathur, 4-Dr. Sudha Yadav", "1-R.V. Arlekar, 2-Om Prakash Mathur, 3-Braj Mohan Ram, 4-Dr. Sudha Yadav"], ans: 3, note: "Arlekar came from Kerala and Mathur from Sikkim." },
+      { n: 81, diff: "Moderate", q: "Which new Governor assignments are correct?", opts: ["Uttarakhand: Dushyant Gautam; Sikkim: Dr. Dhal Singh Bisen", "Uttarakhand: Dr. Dhal Singh Bisen; Sikkim: Dushyant Gautam", "Uttarakhand: Braj Mohan Ram; Sikkim: R.V. Arlekar", "Uttarakhand: Sudha Yadav; Sikkim: Om Prakash Mathur"], ans: 1, note: "Part of the same set of appointments." },
+      { n: 82, diff: "Moderate", q: "Match the Governor Articles: 1. Art. 153 2. Art. 155 3. Art. 156 4. Art. 163", opts: ["1-Governor for each State, 2-Appointed by President, 3-Office during pleasure of President, 4-Council of Ministers to aid and advise", "1-Appointed by President, 2-Governor for each State, 3-Council of Ministers, 4-Pleasure of President", "1-Council of Ministers, 2-Appointed by President, 3-Governor for each State, 4-Pleasure of President", "1-Governor for each State, 2-Pleasure of President, 3-Appointed by President, 4-Council of Ministers"], ans: 0, note: "Article 157: 35+ years; Article 200: options on Bills." },
+      { n: 83, diff: "Moderate", q: "The FNTA Bill 2026, assented to by the President, creates an autonomous authority for how many eastern Nagaland districts?", opts: ["4 (Tuensang, Mon, Longleng, Kiphire)", "8 (including Dimapur and Kohima)", "5 (excluding Shamator)", "6 (Tuensang, Mon, Longleng, Kiphire, Noklak, Shamator)"], ans: 3, note: "Linked to Article 371A. FNTA = Frontier Nagaland Territorial Authority." },
+      { n: 84, diff: "Moderate", q: "In the Mission Karmayogi assessment of the northern region, which state ranked 1st?", opts: ["Himachal Pradesh", "Jammu and Kashmir", "Uttar Pradesh", "Rajasthan"], ans: 2, note: "Rajasthan 2nd, J&K 3rd." },
+      { n: 85, diff: "Moderate", q: "The National Social Security Board, for unorganised, gig and platform workers, is notified under:", opts: ["Industrial Relations Code 2020", "OSH Code 2020", "Code on Wages 2019", "Code on Social Security 2020"], ans: 3, note: "Chaired by the Union Labour Minister (Mansukh Mandaviya)." },
+      { n: 86, diff: "Moderate", q: "The Ramesh Chand Committee examines issues of:", opts: ["Sugarcane farmers (prices, weighment, recovery)", "Paddy MSP", "Dairy cooperatives", "Fertiliser subsidy"], ans: 0, note: "FRP fixed by Centre on CACP advice; SAP by states." },
+      { n: 87, diff: "Moderate", q: "The National Conference on e-Governance Reforms 2026 was held at:", opts: ["Gandhinagar", "Dharamshala (Himachal Pradesh)", "Jaipur", "Shimla"], ans: 1, note: "Organised by DARPG with Himachal government." },
+      { n: 88, diff: "Moderate", q: "Central Motor Vehicles (Amendment) Rules 2026 allow which fuels in flex-fuel vehicles?", opts: ["E20 and E30", "E10 and E15", "CNG and LPG", "E85 and E100"], ans: 3, note: "Issued by MoRTH." },
+      { n: 89, diff: "Moderate", q: "The 54th PRAGATI meeting was chaired by PM Modi at:", opts: ["South Block", "Rashtrapati Bhavan", "Seva Teerth (new PMO complex)", "Bharat Mandapam"], ans: 2, note: "PRAGATI launched in 2015." },
+      { n: 90, diff: "Moderate", q: "Vigilance Awareness Week 2026, held around Sardar Patel's birthday, had which theme?", opts: ["Say No to Corruption", "Probity for Prosperity", "Integrity for Nation", "Vigilance: Our Shared Responsibility"], ans: 1, note: "Observed by the CVC." },
+      { n: 91, diff: "Moderate", q: "The 24th PM-KISAN instalment was released from:", opts: ["Bhildi, Banaskantha (Gujarat)", "Patna (Bihar)", "Karnal (Haryana)", "Varanasi (Uttar Pradesh)"], ans: 0, note: "₹6,000/year in 3 instalments; Central Sector Scheme (2019)." },
+      { n: 92, diff: "Moderate", q: "PM Viksit Gram Swaraj Yojana (2026-27 to 2030-31) is a:", opts: ["Centrally Sponsored scheme strengthening Panchayati Raj Institutions", "Centrally Sponsored scheme for rural electrification", "State scheme for rural housing", "Central Sector scheme for village roads"], ans: 0, note: "Strengthens PRIs." },
+      { n: 93, diff: "Moderate", q: "Tamil Nadu's Annan Seer Scheme provides brides with:", opts: ["4 g of 24-carat gold coin and a saree", "8 g of 22-carat gold coin and a silk saree", "1 kg silver and a saree", "₹50,000 cash and a saree"], ans: 1, note: "Income limit ₹2.5 lakh; 8 g = one sovereign." },
+      { n: 94, diff: "Moderate", q: "The Khelo India Sports Goods Manufacturing Scheme has an outlay of ₹1,856.67 crore for how many years?", opts: ["3 years", "5 years (2026-27 to 2030-31)", "10 years", "8 years (2026-27 to 2033-34)"], ans: 3, note: "Supports domestic sports goods manufacturing." },
+      { n: 95, diff: "Moderate", q: "National Coastal Mission 2.0 (2026-27 to 2030-31) is under the:", opts: ["Ministry of Earth Sciences", "Ministry of Ports", "MoEFCC", "Ministry of Fisheries"], ans: 2, note: "Central Sector scheme; guidelines launched by Bhupender Yadav." },
+      { n: 96, diff: "Moderate", q: "The Digital Agriculture Mission achieved how many Farmer IDs, 5 months ahead of the March 2027 target?", opts: ["5 crore", "15 crore", "11 crore", "8 crore"], ans: 2, note: "Achieved ahead of schedule." },
+      { n: 97, diff: "Moderate", q: "UDAN completed 10 years. When and where was the first flight?", opts: ["October 2016, Mumbai–Pune", "April 2017, Shimla–Delhi", "April 2017, Delhi–Kullu", "October 2016, Delhi–Shimla"], ans: 1, note: "UDAN launched October 2016; Modified UDAN announced in 2026." },
+      { n: 98, diff: "Moderate", q: "JOSH Teams are under which campaign?", opts: ["Poshan Abhiyaan", "Fit India Movement", "Swachh Bharat Mission", "TB Mukt Bharat Abhiyaan"], ans: 3, note: "JOSH = Joint Squad for Health." },
+      { n: 99, diff: "Moderate", q: "The Brihattar Bharat Programme (2026-31) marks the centenary of which body, established in 1926 in Calcutta?", opts: ["Greater India Society", "Asiatic Society", "Indian Museum", "Visva-Bharati Society"], ans: 0, note: "Ministry of Culture programme." },
+      { n: 100, diff: "Moderate", q: "Khet Bachao Abhiyan–Rabi 2026 is a 40-day campaign launched in:", opts: ["Ludhiana, Punjab", "Karnal, Haryana", "Jaipur, Rajasthan", "Meerut, Uttar Pradesh"], ans: 1, note: "Rabi season campaign." },
+      { n: 101, diff: "Moderate", q: "The Punah Bharan App, launched by Jal Shakti Minister C.R. Patil, finds:", opts: ["Artificial groundwater recharge zones within a 3 km radius", "River pollution hotspots", "Dams needing repair", "Flood-prone zones in a 10 km radius"], ans: 0, note: "Uses geospatial data." },
+      { n: 102, diff: "Moderate", q: "The Container Manufacturing Promotion Scheme (CMPS) aims to:", opts: ["Regulate shipping rates", "Increase container exports", "Cut container imports", "Build container ports"], ans: 2, note: "Supports domestic container manufacturing." },
+      { n: 103, diff: "Moderate", q: "The RELIEF Initiative's Component II (ECGC war-risk cover) has been extended till:", opts: ["31 December 2026", "31 March 2028", "30 June 2027", "31 March 2027"], ans: 3, note: "Under Export Promotion Mission." },
+      { n: 104, diff: "Moderate", q: "'Science on Wheels' for rural students is run by:", opts: ["IISc Bengaluru", "IIT Delhi", "IIT Ropar", "IIT Mandi, Himachal Pradesh"], ans: 3, note: "Hands-on science learning." },
+      { n: 105, diff: "Moderate", q: "Under the NSAP (renamed PM Samajik Sahayata Yojana), the disability pension for those up to 79 years is:", opts: ["₹375 (from ₹300)", "₹300 (from ₹375)", "₹500 (from ₹375)", "₹625 (from ₹300)"], ans: 0, note: "For 80+, ₹625 (from ₹500). Disability threshold cut from 80% to 40%." },
+      { n: 106, diff: "Moderate", q: "Match the renamed NSAP parts: 1. Old-age pension 2. Widow pension 3. Disability pension", opts: ["1-PM Divyangjan Pension, 2-PM Vidhawa Pension, 3-PM Vridhavastha Pension", "1-PM Vidhawa Pension, 2-PM Vridhavastha Pension, 3-PM Divyangjan Pension", "1-PM Vridhavastha Pension, 2-PM Divyangjan Pension, 3-PM Vidhawa Pension", "1-PM Vridhavastha Pension, 2-PM Divyangjan Pension, 3-PM Vidhawa Pension"], ans: 3, note: "Family benefit part: PM Parivar Labh Yojana." },
+      { n: 107, diff: "Moderate", q: "The Rashtriya Vayoshri Yojana (launched 2017) is for:", opts: ["Pensions for widows", "Health insurance for the elderly", "Assistive devices for needy senior citizens", "Skill training for youth"], ans: 2, note: "Ministry of Social Justice." },
+      { n: 108, diff: "Moderate", q: "The National SC-ST Hub (NSSH), launched in 2016, is implemented by:", opts: ["MSME-DI", "NSIC", "SIDBI", "NABARD"], ans: 1, note: "NSIC = National Small Industries Corporation." },
+      { n: 109, diff: "Moderate", q: "The PRASHAST App (Ministry of Education, 2023) is used for:", opts: ["Reporting school infrastructure", "Screening children with disabilities in schools", "Tracking teacher attendance", "Delivering midday meals"], ans: 1, note: "PRASHAST = Pre-Assessment Holistic Screening Tool." },
+      { n: 110, diff: "Moderate", q: "The 'Kerala Olympic Talent Pathway' aims to train young athletes for which Games?", opts: ["2030 Asian Games", "2028 Olympic Games", "2036 Olympic Games", "2032 Olympic Games"], ans: 2, note: "Early talent identification by Kerala." },
+      { n: 111, diff: "Moderate", q: "SANGAT Mental Health Clubs are set up in colleges by which state?", opts: ["Himachal Pradesh", "Kerala", "Haryana", "Punjab"], ans: 3, note: "Youth mental well-being initiative." },
+      { n: 112, diff: "Moderate", q: "NVS-03 launched by ISRO on GSLV-F18 is the 3rd satellite of which series?", opts: ["2nd-generation NavIC", "1st-generation IRNSS", "Cartosat-3", "GSAT-N"], ans: 0, note: "Carries an indigenous atomic clock." }
+    ];
+
+    let soundOn = true;
+    let audioCtx = null;
+    let filter = "all";
+    let score = 0;
+    let attempted = 0;
+
+    function playHappyTing() {
+      if (!soundOn) return;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      const notes = [880, 1318.5]; // A5 -> E6 bright chime
+      notes.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now + i * 0.08);
+        gain.gain.setValueAtTime(0.001, now + i * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + i * 0.08 + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + i * 0.08);
+        osc.stop(now + i * 0.08 + 0.38);
+      });
+    }
+
+    function updateScore() {
+      document.getElementById("scorePill").textContent = `Score: ${score} / ${attempted}`;
+    }
+
+    function render() {
+      const container = document.getElementById("quiz");
+      container.innerHTML = "";
+      const list = filter === "all" ? QUESTIONS : QUESTIONS.filter(x => x.diff === filter);
+
+      list.forEach((item) => {
+        const card = document.createElement("section");
+        card.className = "q-card";
+        card.innerHTML = `
+          <div class="q-meta">
+            <span>Q${item.n}</span>
+            <span>${item.diff}</span>
+          </div>
+          <div class="q-text">${item.q}</div>
+          <div class="opts"></div>
+          <div class="note"><strong>Answer:</strong> (${["A","B","C","D"][item.ans]}) ${item.opts[item.ans]}<br/>${item.note}</div>
+        `;
+        const optsEl = card.querySelector(".opts");
+        const noteEl = card.querySelector(".note");
+        let answered = false;
+
+        item.opts.forEach((optText, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt";
+          btn.textContent = `(${["A","B","C","D"][idx]}) ${optText}`;
+          btn.addEventListener("click", () => {
+            if (answered) return;
+            answered = true;
+            attempted++;
+            const allBtns = optsEl.querySelectorAll("button");
+            allBtns.forEach(b => (b.disabled = true));
+            allBtns[item.ans].classList.add("correct");
+            if (idx === item.ans) {
+              score++;
+              playHappyTing();
+            } else {
+              btn.classList.add("wrong");
+            }
+            noteEl.classList.add("show");
+            updateScore();
+          });
+          optsEl.appendChild(btn);
+        });
+        container.appendChild(card);
+      });
+    }
+
+    document.getElementById("soundToggle").addEventListener("click", (e) => {
+      soundOn = !soundOn;
+      e.target.textContent = `Ting: ${soundOn ? "ON" : "OFF"}`;
+      e.target.classList.toggle("active", soundOn);
+    });
+
+    document.querySelectorAll("[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        filter = btn.dataset.filter;
+        document.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("active", b === btn));
+        render();
+      });
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      score = 0;
+      attempted = 0;
+      updateScore();
+      render();
+    });
+
+    updateScore();
+    render();
+  </script>
+</body>
+</html>
